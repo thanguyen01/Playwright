@@ -1,0 +1,83 @@
+================================================================================
+                      PLAYWRIGHT TEST REPORT SUMMARY
+================================================================================
+
+📊 LATEST RUN (Just now):
+   ✅ 33 passed
+   ❌ 0 failed
+   ⚠️  0 broken/timeout
+   ⏱️  12.8 seconds
+   🔄 3 browsers (Chromium, Firefox, WebKit)
+
+📈 ALLURE REPORT ACCUMULATED DATA:
+   • Multiple historical runs compiled
+   • Shows issues from dashboard & login tests
+   • Test timeouts at 30000ms threshold
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 TEST BREAKDOWN BY CATEGORY:
+
+1️⃣  APPLICATION ENDPOINTS (Working ✅)
+   • should load home page ✅
+   • should load Employee page ✅
+   • should load Account/Login page ✅
+   • should return 404 for non-existent page ✅
+
+2️⃣  HOME PAGE UI TESTS (Working ✅)
+   • has correct title ✅
+   • Login nav link navigates to login page ✅
+   • Register nav link navigates to register page ✅
+   • View Employees hero button navigates to employees page ✅
+
+3️⃣  LOGIN PAGE UI TESTS (Working ✅)
+   • has correct title ✅
+   • valid user can log in ✅
+   • invalid credentials show validation errors ✅
+
+4️⃣  API TESTS (@regression) - Previously failing, need investigation
+   • User API tests (get list, get user, create, update, delete) - FAILURES
+   • Error: expect(received).toBeTruthy() failed
+   • Root issue: API endpoints returning unexpected responses
+
+5️⃣  DASHBOARD TESTS (@regression) - Timeout issues
+   • should display user dashboard - TIMEOUT (30s limit)
+   • should display user profile information - TIMEOUT
+   • should allow user to update profile - TIMEOUT
+   • Root issue: Elements not loading within 30s timeouts
+
+6️⃣  LOGIN TESTS (@smoke) - Timeout issues
+   • should display login page - TIMEOUT
+   • should login with valid credentials - TIMEOUT
+   • should show error with invalid credentials - TIMEOUT
+   • Root issue: Page/elements not rendering within timeout
+
+7️⃣  EMPLOYEE API TESTS
+   • Explore endpoints: Some passing, some failing (404 errors on /Employee endpoint)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔴 MAIN ISSUES IDENTIFIED:
+
+1. Test Timeouts (30s limit)
+   - Dashboard tests timing out during element wait
+   - Login form tests not rendering in time
+   - Likely: Page load delays, missing selectors, or navigation not complete
+
+2. API Response Errors
+   - User API endpoints returning unexpected status codes (404 instead of 200)
+   - Missing "content-type" header in API responses
+   - Possible: API server issues or endpoint configuration problems
+
+3. Selector/Element Issues
+   - Dashboard text "Dashboard" not appearing (empty string received)
+   - Possible: Element selectors stale or page structure changed
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📍 FILES LOCATION:
+   📄 Allure Report: /Users/thanh/github/playwright/allure-report/
+   📄 Test Results: /Users/thanh/github/playwright/test-results/
+   📄 Playwright Report: /Users/thanh/github/playwright/playwright-report/
+
+================================================================================

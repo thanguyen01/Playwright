@@ -19,7 +19,6 @@ tools:
     "testFailure",
     "microsoft/playwright-mcp/*",
   ]
-model: "Claude Sonnet 4.5"
 ---
 
 # Manual Testing Instructions
