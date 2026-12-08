@@ -46,6 +46,9 @@
     .hidden { display: none; }
     .user-info { background: #667eea; color: white; padding: 1rem; border-radius: 6px; margin-bottom: 1rem; }
     .api-response { background: #1a202c; color: #48bb78; padding: 1rem; border-radius: 6px; font-family: monospace; overflow-x: auto; margin-top: 1rem; }
+    #modal-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.55); z-index: 1000; display: flex; align-items: center; justify-content: center; }
+    #modal-overlay.hidden { display: none; }
+    .modal { background: white; border-radius: 12px; padding: 1.5rem; width: min(420px, calc(100% - 2rem)); }
   </style>
 </head>
 <body>
@@ -150,6 +153,51 @@
           // API response will appear here...
         </div>
       </div>
+    </div>
+
+    <!-- Interactive Elements -->
+    <div class="card" role="region" aria-labelledby="interactive-title">
+      <h2 id="interactive-title">🧮 Interactive Elements</h2>
+      <button class="btn btn-primary" data-testid="increment-btn" id="increment-btn">Increment</button>
+      <button class="btn btn-warning" data-testid="decrement-btn" id="decrement-btn">Decrement</button>
+      <button class="btn btn-danger" data-testid="reset-counter-btn" id="reset-counter-btn">Reset</button>
+      <strong id="counter" data-testid="counter">0</strong>
+    </div>
+
+    <!-- Modal -->
+    <button class="btn btn-primary" data-testid="open-modal-btn" id="open-modal-btn">Open Modal</button>
+    <div id="modal-overlay" data-testid="modal-overlay" class="hidden">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <h2 id="modal-title">Modal Title</h2>
+        <p>Modal content</p>
+        <button class="btn btn-danger" data-testid="close-modal-btn" id="close-modal-btn">Close</button>
+      </div>
+    </div>
+
+    <!-- Form Elements -->
+    <div class="card" role="region" aria-labelledby="form-title">
+      <h2 id="form-title">📝 Form Elements</h2>
+      <form id="example-form">
+        <label for="fullname">Full Name</label>
+        <input type="text" id="fullname" data-testid="fullname-input">
+        <label for="email">Email</label>
+        <input type="email" id="email" data-testid="email-input">
+        <label for="department">Department</label>
+        <select id="department" data-testid="department-select">
+          <option value="">Select</option>
+          <option value="engineering">Engineering</option>
+          <option value="marketing">Marketing</option>
+          <option value="sales">Sales</option>
+        </select>
+        <label><input type="checkbox" id="terms-checkbox" data-testid="terms-checkbox"> Terms</label>
+        <label><input type="checkbox" id="newsletter-checkbox" data-testid="newsletter-checkbox"> Newsletter</label>
+        <label><input type="radio" name="priority" id="priority-high" data-testid="priority-high" value="high"> High priority</label>
+        <label><input type="radio" name="priority" id="priority-medium" data-testid="priority-medium" value="medium"> Medium priority</label>
+        <label for="notes">Notes</label>
+        <textarea id="notes" data-testid="notes-textarea"></textarea>
+        <button type="submit" class="btn btn-primary" data-testid="submit-form-btn">Submit</button>
+      </form>
+      <div id="form-alert" class="alert"></div>
     </div>
   </div>
 
@@ -340,6 +388,79 @@
         }
       }, 500);
     }
+
+    // Interactive Elements
+    let counter = 0;
+
+    document.getElementById('increment-btn').addEventListener('click', () => {
+      counter++;
+      updateCounter();
+    });
+
+    document.getElementById('decrement-btn').addEventListener('click', () => {
+      counter--;
+      updateCounter();
+    });
+
+    document.getElementById('reset-counter-btn').addEventListener('click', () => {
+      counter = 0;
+      updateCounter();
+    });
+
+    function updateCounter() {
+      document.getElementById('counter').textContent = counter;
+    }
+
+    // Modal
+    const modalOverlay = document.getElementById('modal-overlay');
+    const openModalBtn = document.getElementById('open-modal-btn');
+    const closeModalBtn = document.getElementById('close-modal-btn');
+
+    openModalBtn.addEventListener('click', () => {
+      modalOverlay.classList.remove('hidden');
+    });
+
+    closeModalBtn.addEventListener('click', () => {
+      modalOverlay.classList.add('hidden');
+    });
+
+    modalOverlay.addEventListener('click', (event) => {
+      if (event.target === modalOverlay) {
+        modalOverlay.classList.add('hidden');
+      }
+    });
+
+    // Form Elements
+    document.getElementById('example-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const fullname = document.getElementById('fullname').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const department = document.getElementById('department').value;
+      const termsAccepted = document.getElementById('terms-checkbox').checked;
+      const newsletterSubscribed = document.getElementById('newsletter-checkbox').checked;
+      const priority = document.querySelector('input[name="priority"]:checked');
+      const notes = document.getElementById('notes').value.trim();
+      const alert = document.getElementById('form-alert');
+
+      if (!fullname) {
+        showAlert(alert, 'Please fill in all required fields', 'error');
+        return;
+      }
+
+      const formData = {
+        fullname,
+        email,
+        department,
+        termsAccepted,
+        newsletterSubscribed,
+        priority: priority ? priority.value : null,
+        notes
+      };
+
+      console.log('Form submitted:', formData);
+      showAlert(alert, 'Form submitted successfully!', 'success');
+      this.reset();
+    });
 
     // Utility
     function showAlert(element, message, type) {

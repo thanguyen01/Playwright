@@ -54,6 +54,10 @@ test.describe('@playground Playground - Login Form', () => {
 test.describe('@playground Playground - Employee Table', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto(PLAYGROUND_URL);
+    await page.fill('[data-testid="username-input"]', 'admin');
+    await page.fill('[data-testid="password-input"]', 'admin123');
+    await page.click('[data-testid="login-btn"]');
+    await expect(page.locator('#logged-in-content')).toBeVisible();
   });
 
   test('should display employee table with initial data', async ({ page }) => {
@@ -65,7 +69,10 @@ test.describe('@playground Playground - Employee Table', () => {
 
   test('should add new employee', async ({ page }) => {
     const initialRows = await page.locator('[data-testid^="employee-row-"]').count();
-    
+
+    await page.fill('[data-testid="emp-name-input"]', 'Test Employee');
+    await page.selectOption('[data-testid="emp-department-select"]', 'Engineering');
+    await page.selectOption('[data-testid="emp-status-select"]', 'Active');
     await page.click('[data-testid="add-employee-btn"]');
     
     const newRows = await page.locator('[data-testid^="employee-row-"]').count();
