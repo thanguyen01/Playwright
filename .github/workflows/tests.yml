@@ -26,7 +26,7 @@ jobs:
 
     strategy:
       fail-fast: false
-      max-parallel: 3  # Run all 3 browsers in parallel
+      max-parallel: 3 # Run all 3 browsers in parallel
       matrix:
         browser: [chromium, firefox, webkit]
 
@@ -134,4 +134,3 @@ jobs:
           echo "" >> $GITHUB_STEP_SUMMARY
           echo "### View Reports" >> $GITHUB_STEP_SUMMARY
           echo "- [Allure Report](https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/reports/${{ github.run_id }})" >> $GITHUB_STEP_SUMMARY
-
