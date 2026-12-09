@@ -10,7 +10,7 @@ export class PlaygroundPage extends BasePage {
     this.usernameInput = page.getByLabel('Username');
     this.passwordInput = page.getByLabel('Password');
     this.loginBtn = page.getByRole('button', { name: 'Sign In' });
-    this.resetBtn = page.getByRole('button', { name: 'Reset' });
+    this.resetBtn = page.getByTestId('reset-btn');
     this.usernameError = page.locator('#username-error');
     this.passwordError = page.locator('#password-error');
     this.loginAlert = page.locator('#login-alert');
